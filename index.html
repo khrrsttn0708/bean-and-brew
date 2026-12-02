@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bean & Brew — кав'ярня specialty-кави у Львові</title>
+  <meta name="description" content="Кав'ярня Bean &amp; Brew у Львові: еспресо-напої, альтернатива, сезонні напої та свіжообсмажене зерно з Ефіопії, Кенії й Колумбії. Затишне місце для паузи.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+
+      <a class="logo" href="#">
+        <img class="logo__img" src="img/logo.svg" alt="Bean &amp; Brew" width="279" height="38">
+      </a>
+
+      <div class="header__right">
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle" aria-label="Відкрити меню">
+          <span class="burger__line"></span>
+        </label>
+
+        <nav class="nav" aria-label="Головне меню">
+          <ul class="menu">
+            <li><a class="menu__link" href="#about">Про нас</a></li>
+            <li><a class="menu__link" href="#menu">Меню</a></li>
+            <li><a class="menu__link" href="#shop">Магазин</a></li>
+            <li><a class="menu__link" href="#request">Заявка</a></li>
+            <li><a class="menu__link" href="#contacts">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <div class="header__actions">
+          <button class="icon-btn" type="button" aria-label="Пошук">
+            <img src="img/icons/search.svg" alt="" width="18" height="18">
+          </button>
+
+          <span class="header__divider" aria-hidden="true"></span>
+
+          <button class="icon-btn" type="button" aria-label="Кошик">
+            <img src="img/icons/bag.svg" alt="" width="18" height="18">
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Specialty coffee</p>
+
+          <h1 class="hero__title">Your daily<br>coffee ritual</h1>
+
+          <p class="hero__text">
+            Кава, яку хочеться пити щодня<br>
+            Затишне місце для своїх моментів<br>
+            і якісні зерна, які можна забрати додому
+          </p>
+
+          <div class="hero__buttons">
+            <a class="btn btn--primary" href="#menu">Переглянути меню →</a>
+            <a class="btn btn--outline" href="#shop">Магазин →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="about" id="about">
+
+      <img class="about__photo" src="img/about-1.jpg"
+           alt="Столик біля вікна в залі Bean & Brew зі свічкою та гілками оливи" width="442" height="1040">
+
+      <div class="about__center">
+        <h2 class="about__title">Кава, до якої хочеться повертатися</h2>
+
+        <p class="about__text">
+          Bean &amp; Brew — це простір, у якому можна почати ранок,
+          зустрітися з друзями, попрацювати або просто зробити паузу серед дня
+        </p>
+
+        <ul class="features">
+          <li class="feature">
+            <img class="feature__icon" src="img/icons/feature-bean.svg" alt="" width="36" height="36">
+            <span>Якісне зерно</span>
+          </li>
+          <li class="feature">
+            <img class="feature__icon" src="img/icons/feature-jug.svg" alt="" width="36" height="36">
+            <span>Різні способи заварювання</span>
+          </li>
+          <li class="feature">
+            <img class="feature__icon" src="img/icons/feature-cup.svg" alt="" width="30" height="36">
+            <span>Увага до деталей</span>
+          </li>
+          <li class="feature">
+            <img class="feature__icon" src="img/icons/feature-leaf.svg" alt="" width="36" height="36">
+            <span>Сучасна атмосфера</span>
+          </li>
+        </ul>
+      </div>
+
+      <img class="about__photo" src="img/about-2.jpg"
+           alt="Чашка капучино на мармуровому столику в залі кав'ярні" width="442" height="1040">
+
+    </section>
+
+
+    <section class="drinks" id="menu">
+      <video class="drinks__video" autoplay muted loop playsinline
+             poster="img/coffee-poster.jpg" aria-hidden="true">
+        <source src="video/coffee-loop.mp4" type="video/mp4">
+      </video>
+
+      <div class="container drinks__inner">
+
+        <div class="drinks__side">
+          <h2 class="drinks__title">Обери свій напій сьогодні</h2>
+
+          <ul class="categories">
+            <li>
+              <a class="category category--active" href="#menu">
+                <span class="category__num">01</span> Кава
+                <span class="category__arrow round-btn" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li><a class="category" href="#menu"><span class="category__num">02</span> Альтернатива</a></li>
+            <li><a class="category" href="#menu"><span class="category__num">03</span> Не кава</a></li>
+            <li><a class="category" href="#menu"><span class="category__num">04</span> Десерти</a></li>
+          </ul>
+        </div>
+
+        <div class="price">
+          <div class="price__head">
+            <h3 class="price__group">Еспресо-напої</h3>
+            <span class="price__size">S</span>
+            <span class="price__size">M</span>
+            <span class="price__size">L</span>
+          </div>
+
+          <ul class="price__list">
+            <li class="price__row">
+              <span class="price__name">Еспресо</span>
+              <span class="price__cell">50</span>
+              <span class="price__cell"></span>
+              <span class="price__cell"></span>
+            </li>
+            <li class="price__row">
+              <span class="price__name">Допіо</span>
+              <span class="price__cell">65</span>
+              <span class="price__cell"></span>
+              <span class="price__cell"></span>
+            </li>
+            <li class="price__row">
+              <span class="price__name">Макіято</span>
+              <span class="price__cell">65</span>
+              <span class="price__cell"></span>
+              <span class="price__cell"></span>
+            </li>
+            <li class="price__row">
+              <span class="price__name">Флет-вайт</span>
+              <span class="price__cell">90</span>
+              <span class="price__cell"></span>
+              <span class="price__cell"></span>
+            </li>
+            <li class="price__row">
+              <span class="price__name">Капучино</span>
+              <span class="price__cell">80</span>
+              <span class="price__cell">95</span>
+              <span class="price__cell"></span>
+            </li>
+            <li class="price__row">
+              <span class="price__name">Лате</span>
+              <span class="price__cell"></span>
+              <span class="price__cell">90</span>
+              <span class="price__cell">100</span>
+            </li>
+            <li class="price__row">
+              <span class="price__name">Раф</span>
+              <span class="price__cell">80</span>
+              <span class="price__cell">100</span>
+              <span class="price__cell">110</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="seasonal">
+      <div class="container">
+
+        <div class="seasonal__top">
+          <h2 class="seasonal__title">Сезонні напої</h2>
+
+          <div class="slider-nav">
+            <span class="slider-nav__count">01/04</span>
+            <button class="round-btn round-btn--outline" type="button" aria-label="Попередній напій">←</button>
+            <button class="round-btn" type="button" aria-label="Наступний напій">→</button>
+          </div>
+        </div>
+
+        <div class="seasonal__row">
+          <div class="drink drink--side">
+            <img class="drink__img" src="img/drink-1.webp" alt="Айс-лате з карамеллю та вершками" width="325" height="325" loading="lazy" decoding="async">
+          </div>
+
+          <figure class="drink-main">
+            <div class="drink">
+              <img class="drink__img" src="img/drink-2.webp" alt="Гарбузове лате з вершками та печивом" width="445" height="448" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="drink-main__caption">Гарбузове лате<br>110 грн</figcaption>
+          </figure>
+
+          <div class="drink drink--side">
+            <img class="drink__img" src="img/drink-3.webp" alt="Айс-матча з вершками та грушею" width="325" height="325" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="dots" aria-hidden="true">
+          <span class="dots__item dots__item--active"></span>
+          <span class="dots__item"></span>
+          <span class="dots__item"></span>
+          <span class="dots__item"></span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="origin">
+      <div class="container">
+        <h2 class="origin__title">Походження зерен</h2>
+        <img class="origin__map" src="img/beans-map.jpg"
+             alt="Карта світу: зерно Bean & Brew походить з Гватемали, Колумбії, Бразилії, Ефіопії, Руанди та Кенії"
+             width="1280" height="682" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+
+    <!-- ЛР5: таблиця даних -->
+    <section class="compare" id="compare">
+      <div class="container">
+        <h2 class="section-title">Порівняння зерна</h2>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-caption">
+          <table class="table">
+            <caption id="compare-caption">Характеристики зерна, ціна за 250 г</caption>
+            <thead>
+              <tr>
+                <th scope="col">Зерно</th>
+                <th scope="col">Країна, регіон</th>
+                <th scope="col">Висота, м</th>
+                <th scope="col">Обробка</th>
+                <th scope="col">Обсмаження</th>
+                <th scope="col">Заварювання</th>
+                <th scope="col">Смакові ноти</th>
+                <th scope="col">Ціна</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Ethiopia Sidamo</th>
+                <td>Ефіопія, Сідамо</td>
+                <td class="table__nowrap">1900–2200</td>
+                <td>мита</td>
+                <td>світле</td>
+                <td>фільтр</td>
+                <td>бергамот, персик, жасмин</td>
+                <td class="table__price">395 грн</td>
+              </tr>
+              <tr>
+                <th scope="row">Kenya Nyeri</th>
+                <td>Кенія, Ньєрі</td>
+                <td class="table__nowrap">1700–1900</td>
+                <td>мита</td>
+                <td>світле</td>
+                <td>фільтр</td>
+                <td>грейпфрут, смородина</td>
+                <td class="table__price">395 грн</td>
+              </tr>
+              <tr>
+                <th scope="row">Rwanda Nyamasheke</th>
+                <td>Руанда, Ньямашеке</td>
+                <td class="table__nowrap">1600–2000</td>
+                <td>мита</td>
+                <td>світле</td>
+                <td>фільтр</td>
+                <td>червоні ягоди, мед</td>
+                <td class="table__price">395 грн</td>
+              </tr>
+              <tr>
+                <th scope="row">Brazil Cerrado</th>
+                <td>Бразилія, Серрадо</td>
+                <td class="table__nowrap">900–1200</td>
+                <td>натуральна</td>
+                <td>середнє</td>
+                <td>еспресо</td>
+                <td>фундук, сухофрукти</td>
+                <td class="table__price">395 грн</td>
+              </tr>
+              <tr>
+                <th scope="row">Guatemala Antigua</th>
+                <td>Гватемала, Антигуа</td>
+                <td class="table__nowrap">1500–1700</td>
+                <td>мита</td>
+                <td>середнє</td>
+                <td>еспресо</td>
+                <td>мигдаль, яблуко</td>
+                <td class="table__price">395 грн</td>
+              </tr>
+              <tr>
+                <th scope="row">Colombia Huila</th>
+                <td>Колумбія, Уїла</td>
+                <td class="table__nowrap">1500–1800</td>
+                <td>мита</td>
+                <td>середнє</td>
+                <td>еспресо</td>
+                <td>апельсин, ягоди, шоколад</td>
+                <td class="table__price">395 грн</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="table-hint">Гортайте таблицю вбік →</p>
+      </div>
+    </section>
+
+
+    <section class="shop" id="shop">
+      <div class="container">
+
+        <div class="products">
+
+          <article class="product">
+            <img class="product__img" src="img/bag-ethiopia.jpg" alt="Пачка зерна Ethiopia Sidamo, фільтр" width="228" height="306" loading="lazy" decoding="async">
+            <div class="product__info">
+              <h3 class="product__notes">Смакові ноти: бергамот, персик, жасмин</h3>
+              <p class="product__price">395 грн / 250 грам</p>
+              <a class="btn btn--outline product__btn" href="#">Купити →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <img class="product__img" src="img/bag-kenya.jpg" alt="Пачка зерна Kenya Nyeri, фільтр" width="228" height="306" loading="lazy" decoding="async">
+            <div class="product__info">
+              <h3 class="product__notes">Смакові ноти: грейпфрут, смородина</h3>
+              <p class="product__price">395 грн / 250 грам</p>
+              <a class="btn btn--outline product__btn" href="#">Купити →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <img class="product__img" src="img/bag-rwanda.jpg" alt="Пачка зерна Rwanda Nyamasheke, фільтр" width="228" height="306" loading="lazy" decoding="async">
+            <div class="product__info">
+              <h3 class="product__notes">Смакові ноти: червоні ягоди, мед</h3>
+              <p class="product__price">395 грн / 250 грам</p>
+              <a class="btn btn--outline product__btn" href="#">Купити →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <img class="product__img" src="img/bag-brazil.jpg" alt="Пачка зерна Brazil Cerrado, еспресо" width="228" height="306" loading="lazy" decoding="async">
+            <div class="product__info">
+              <h3 class="product__notes">Смакові ноти: фундук, сухофрукти</h3>
+              <p class="product__price">395 грн / 250 грам</p>
+              <a class="btn btn--outline product__btn" href="#">Купити →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <img class="product__img" src="img/bag-guatemala.jpg" alt="Пачка зерна Guatemala Antigua, еспресо" width="228" height="306" loading="lazy" decoding="async">
+            <div class="product__info">
+              <h3 class="product__notes">Смакові ноти: мигдаль, яблуко</h3>
+              <p class="product__price">395 грн / 250 грам</p>
+              <a class="btn btn--outline product__btn" href="#">Купити →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <img class="product__img" src="img/bag-colombia.jpg" alt="Пачка зерна Colombia Huila, еспресо" width="228" height="306" loading="lazy" decoding="async">
+            <div class="product__info">
+              <h3 class="product__notes">Смакові ноти: апельсин, ягоди, шоколад</h3>
+              <p class="product__price">395 грн / 250 грам</p>
+              <a class="btn btn--outline product__btn" href="#">Купити →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ЛР6: блок із цінами (тарифи) -->
+    <section class="pricing" id="subscription">
+      <div class="container">
+        <h2 class="section-title">Кавова підписка</h2>
+        <p class="section-text">Свіжообсмажене зерно щомісяця з доставкою додому. Скасувати можна будь-коли.</p>
+
+        <div class="plans">
+          <article class="card plan">
+            <span class="card__icon">
+              <img src="img/icons/feature-bean.svg" alt="" width="36" height="36">
+            </span>
+            <h3 class="card__title">Знайомство</h3>
+            <p class="card__text">Для тих, хто п'є каву вдома кілька разів на тиждень</p>
+            <p class="plan__price"><span class="plan__amount">350 грн</span> / місяць</p>
+            <ul class="plan__features">
+            <li>1 пачка зерна 250 г</li>
+            <li>Доставка по Львову</li>
+            <li>Картка з описом зерна</li>
+            </ul>
+            <a class="btn btn--ghost plan__btn" href="#request">Оформити «Знайомство»</a>
+          </article>
+
+          <article class="card plan plan--featured">
+          <span class="plan__badge">Популярний</span>
+            <span class="card__icon">
+              <img src="img/icons/feature-cup.svg" alt="" width="30" height="36">
+            </span>
+            <h3 class="card__title">Ритуал</h3>
+            <p class="card__text">Щоденна чашка кави вдома і зерно на ваш вибір</p>
+            <p class="plan__price"><span class="plan__amount">690 грн</span> / місяць</p>
+            <ul class="plan__features">
+            <li>2 пачки зерна по 250 г</li>
+            <li>Зерно на вибір щомісяця</li>
+            <li>Безкоштовна доставка по Україні</li>
+            <li>−10% на напої в кав'ярні</li>
+            </ul>
+            <a class="btn btn--primary plan__btn" href="#request">Оформити «Ритуал»</a>
+          </article>
+
+          <article class="card plan">
+            <span class="card__icon">
+              <img src="img/icons/feature-jug.svg" alt="" width="36" height="36">
+            </span>
+            <h3 class="card__title">Бариста вдома</h3>
+            <p class="card__text">Для поціновувачів, які пробують нові способи заварювання</p>
+            <p class="plan__price"><span class="plan__amount">1290 грн</span> / місяць</p>
+            <ul class="plan__features">
+            <li>4 пачки зерна по 250 г</li>
+            <li>Рідкісні мікролоти</li>
+            <li>Майстер-клас із заварювання</li>
+            <li>−15% на напої в кав'ярні</li>
+            </ul>
+            <a class="btn btn--ghost plan__btn" href="#request">Оформити «Бариста вдома»</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ЛР5: форма зворотного зв'язку -->
+    <section class="request" id="request">
+      <div class="container request__inner">
+
+        <div class="request__intro">
+          <h2 class="request__title">Залишити заявку</h2>
+          <p class="request__text">
+            Забронюйте столик, оформіть підписку або поставте питання —
+            ми передзвонимо протягом години.
+          </p>
+          <p class="request__note">Поля з позначкою * обов'язкові</p>
+        </div>
+
+        <form class="form" action="https://api.web3forms.com/submit" method="post">
+          <!-- службові поля обробника -->
+          <input type="hidden" name="access_key" value="d6d921fc-e601-4660-ac55-b7d5eb240245">
+          <input type="hidden" name="subject" value="Нова заявка з сайту Bean &amp; Brew">
+          <input type="hidden" name="from_name" value="Сайт Bean &amp; Brew">
+          <!-- пастка для ботів: людина її не бачить -->
+          <input class="form__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Ваші контакти</legend>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="name">Ім'я *</label>
+                <input class="field__input" type="text" id="name" name="name"
+                       required minlength="2" maxlength="40" autocomplete="name">
+                <span class="field__error">Введіть ім'я — щонайменше 2 літери</span>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="phone">Телефон *</label>
+                <input class="field__input" type="tel" id="phone" name="phone"
+                       required pattern="(\+38)?0[0-9]{9}" maxlength="13"
+                       title="10 цифр, наприклад 0671234567 або +380671234567"
+                       autocomplete="tel" aria-describedby="phone-hint">
+                <span class="field__hint" id="phone-hint">Наприклад: 0671234567</span>
+                <span class="field__error">Номер має містити 10 цифр і починатися з 0</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="email">Пошта</label>
+              <input class="field__input" type="email" id="email" name="email" autocomplete="email">
+              <span class="field__error">Перевірте адресу: у ній має бути @ і домен</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Заявка</legend>
+
+            <div class="field">
+              <label class="field__label" for="topic">Тема *</label>
+              <select class="field__input" id="topic" name="topic" required>
+                <option value="">Оберіть тему</option>
+                <option class="topic-booking">Бронювання столика</option>
+                <option class="topic-subscription">Кавова підписка</option>
+                <option class="topic-beans">Купівля зерна</option>
+                <option>Інше питання</option>
+              </select>
+              <span class="field__error">Оберіть тему заявки</span>
+            </div>
+
+            <!-- показується лише для теми «Кавова підписка» -->
+            <fieldset class="form__choices form__extra form__extra--subscription">
+              <legend class="field__label">Тариф підписки</legend>
+              <label class="choice">
+                <input type="radio" name="plan" value="Знайомство — 350 грн/міс"> Знайомство · 350 грн
+              </label>
+              <label class="choice">
+                <input type="radio" name="plan" value="Ритуал — 690 грн/міс"> Ритуал · 690 грн
+              </label>
+              <label class="choice">
+                <input type="radio" name="plan" value="Бариста вдома — 1290 грн/міс"> Бариста вдома · 1290 грн
+              </label>
+            </fieldset>
+
+            <!-- показується лише для теми «Купівля зерна» -->
+            <div class="form__row form__extra form__extra--beans">
+              <div class="field field--wide">
+                <label class="field__label" for="bean">Зерно</label>
+                <select class="field__input" id="bean" name="bean">
+                  <option value="">Оберіть зерно</option>
+                  <option>Ethiopia Sidamo — бергамот, персик (фільтр)</option>
+                  <option>Kenya Nyeri — грейпфрут, смородина (фільтр)</option>
+                  <option>Rwanda Nyamasheke — червоні ягоди, мед (фільтр)</option>
+                  <option>Brazil Cerrado — фундук, сухофрукти (еспресо)</option>
+                  <option>Guatemala Antigua — мигдаль, яблуко (еспресо)</option>
+                  <option>Colombia Huila — апельсин, шоколад (еспресо)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="packs">Кількість пачок по 250 г</label>
+                <input class="field__input" type="number" id="packs" name="packs" min="1" max="20">
+                <span class="field__error">Від 1 до 20 пачок</span>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="grind">Помел</label>
+                <select class="field__input" id="grind" name="grind">
+                  <option>Зерно, без помелу</option>
+                  <option>Для еспресо</option>
+                  <option>Для фільтра чи пуровера</option>
+                  <option>Для турки</option>
+                  <option>Для френч-преса</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- показується лише для теми «Бронювання столика» (див. CSS :has) -->
+            <div class="form__row form__row--booking">
+              <div class="field">
+                <label class="field__label" for="date">Дата візиту</label>
+                <input class="field__input" type="date" id="date" name="date">
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="guests">Кількість гостей</label>
+                <input class="field__input" type="number" id="guests" name="guests"
+                       min="1" max="12">
+                <span class="field__error">Від 1 до 12 гостей</span>
+              </div>
+            </div>
+
+            <fieldset class="form__choices">
+              <legend class="field__label">Як з вами зв'язатися</legend>
+              <label class="choice">
+                <input type="radio" name="contact_by" value="Дзвінок" checked> Дзвінок
+              </label>
+              <label class="choice">
+                <input type="radio" name="contact_by" value="Telegram"> Telegram
+              </label>
+              <label class="choice">
+                <input type="radio" name="contact_by" value="Пошта"> Пошта
+              </label>
+            </fieldset>
+
+            <div class="field">
+              <label class="field__label" for="message">Коментар</label>
+              <textarea class="field__input field__input--area" id="message" name="message"
+                        rows="4" maxlength="500"></textarea>
+            </div>
+          </fieldset>
+
+          <label class="choice choice--consent">
+            <input type="checkbox" name="consent" value="так" required>
+            Погоджуюсь на обробку персональних даних *
+          </label>
+
+          <button class="btn btn--primary form__submit" type="submit">Надіслати заявку</button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+
+      <div class="footer__col">
+        <a class="logo logo--light" href="#">
+          <img class="logo__img" src="img/logo.svg" alt="Bean &amp; Brew" width="279" height="38" loading="lazy" decoding="async">
+        </a>
+
+        <ul class="contacts">
+          <li class="contact">
+            <span class="contact__icon" aria-hidden="true">
+              <img src="img/icons/pin.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
+            </span>
+            <div>
+              <h3 class="contact__title">Адреса</h3>
+              <address class="contact__text">м. Львів, вулиця Глибока, 4</address>
+            </div>
+          </li>
+          <li class="contact">
+            <span class="contact__icon" aria-hidden="true">
+              <img src="img/icons/phone.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
+            </span>
+            <div>
+              <h3 class="contact__title">Телефон</h3>
+              <a class="contact__text" href="tel:+380671238967">+067 123 89 67</a>
+            </div>
+          </li>
+          <li class="contact">
+            <span class="contact__icon" aria-hidden="true">
+              <img src="img/icons/mail.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
+            </span>
+            <div>
+              <h3 class="contact__title">Пошта</h3>
+              <a class="contact__text" href="mailto:beanandbrewlviv@gmail.com">beanandbrewlviv@gmail.com</a>
+            </div>
+          </li>
+          <li class="contact">
+            <span class="contact__icon" aria-hidden="true">
+              <img src="img/icons/insta.svg" alt="" width="32" height="32" loading="lazy" decoding="async">
+            </span>
+            <div>
+              <h3 class="contact__title">Інстаграм</h3>
+              <a class="contact__text" href="https://www.instagram.com/beanandbrew.lviv">@beanandbrew.lviv</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__col--map">
+        <div class="contact">
+          <span class="contact__icon" aria-hidden="true">
+            <img src="img/icons/clock.svg" alt="" width="36" height="36" loading="lazy" decoding="async">
+          </span>
+          <div>
+            <h3 class="contact__title">Графік роботи</h3>
+            <dl class="hours">
+              <dt>Пн – Пт</dt> <dd>8:00 – 20:00</dd>
+              <dt>Сб – Нд</dt> <dd>9:00 – 20:00</dd>
+            </dl>
+          </div>
+        </div>
+
+        <img class="footer__map" src="img/footer-map.jpg"
+             alt="Карта: Bean & Brew на вулиці Глибокій, 4, поруч із Львівською політехнікою"
+             width="649" height="448" loading="lazy" decoding="async">
+      </div>
+
+    </div>
+  </footer>
+
+
+</body>
+</html>

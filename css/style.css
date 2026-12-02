@@ -1,0 +1,1878 @@
+/* =========================================================
+   ЛР6: система змінних — кольори, відступи, радіуси, тінь
+   Відступи — 5 кроків, кратних 8
+   ========================================================= */
+:root {
+  /* кольори */
+  --white: #FFFFFF;
+  --olive: #68705A;
+  --olive-dark: #575E4B;               /* hover для оливкових кнопок */
+  --olive-light: rgba(104, 112, 90, .08);  /* світлий фон: смуги таблиці, hover тарифу */
+  --brown: #4A3428;
+  --brown-dark: #3D2B21;
+  --border: rgba(74, 52, 40, .2);      /* тонкі рамки на білому фоні */
+  --line: rgba(255, 255, 255, .6);     /* лінії на темному фоні */
+  --error: #B3261E;                    /* помилки у формі */
+
+  /* відступи: 8 · 16 · 24 · 32 · 64 */
+  --space-xs: 8px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 32px;
+  --space-xl: 64px;
+
+  /* радіуси */
+  --radius-s: 8px;
+  --radius-m: 24px;
+  --radius-pill: 999px;
+
+  /* тінь і анімація */
+  --shadow: 0 8px 24px rgba(61, 43, 33, .12);
+  --transition: .2s ease;
+
+  --header-height: 78px;
+}
+
+
+/* ---------- База ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-weight: 400;
+  color: var(--brown);
+  background: var(--white);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  min-width: 0;
+}
+
+a   { color: inherit; text-decoration: none; }
+ul  { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p, figure, address, dl, dd { margin: 0; }
+address { font-style: normal; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ЛР6: видимий фокус з клавіатури для всіх посилань і кнопок.
+   currentColor — рамка кольору тексту: біла на темному фоні, коричнева на білому */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+
+/* =========================================================
+   ЛР6: кнопка — базовий клас + модифікатори кольору
+   <a class="btn btn--primary">
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-m);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+              color var(--transition), transform var(--transition);
+}
+
+.btn:active {
+  transform: scale(.97);               /* «натискання» */
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* основна: оливкова */
+.btn--primary {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  background: var(--olive-dark);
+  border-color: var(--olive-dark);
+}
+
+/* контурна: для темного фону */
+.btn--outline {
+  background: transparent;
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.btn--outline:hover {
+  background: var(--white);
+  color: var(--brown);
+}
+
+/* прозора: для білого фону */
+.btn--ghost {
+  background: transparent;
+  border-color: var(--brown);
+  color: var(--brown);
+}
+
+.btn--ghost:hover {
+  background: var(--brown);
+  color: var(--white);
+}
+
+
+.round-btn,
+.contact__icon,
+.drink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.round-btn {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--white);
+  background: var(--white);
+  color: var(--brown);
+  font-size: 20px;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.round-btn:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+.round-btn:active {
+  transform: scale(.94);
+}
+
+.round-btn--outline {
+  background: transparent;
+  color: var(--white);
+}
+
+.round-btn--outline:hover {
+  background: var(--white);
+  color: var(--brown);
+}
+
+
+section,
+footer {
+  scroll-margin-top: var(--header-height);
+}
+
+/* спільний заголовок секції */
+.origin__title,
+.section-title {
+  font-size: 50px;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: var(--space-m);
+}
+
+
+/* ---------- Шапка ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+.logo {
+  display: flex;
+}
+
+.logo__img {
+  width: 230px;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.menu {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.menu__link {
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: transparent;   /* лінія є, але прозора */
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--transition);
+}
+
+.menu__link:hover { text-decoration-color: currentColor; }
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.header__divider {
+  width: 1px;
+  height: 16px;
+  background: currentColor;
+}
+
+.icon-btn {
+  display: flex;
+  transition: opacity var(--transition);
+}
+
+.icon-btn:hover { opacity: .6; }
+
+
+/* ---------- Перший екран ---------- */
+.hero {
+  position: relative;           /* опора для ::before */
+  padding: 176px 0;
+  color: var(--white);
+  background-color: #3A2A20;    /* колір, поки фото вантажиться */
+  background-image: url(../img/hero.jpg);
+  background-size: cover;       /* заповнює блок, зайве обрізає */
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Затемнення поверх фото — текст читається на будь-якій ділянці */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 14, 10, .6), rgba(20, 14, 10, .25));
+}
+
+/* Контент піднімаємо над затемненням */
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__content {
+  padding-left: 264px;
+}
+
+.hero__eyebrow {
+  font-size: 15px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-l);
+}
+
+.hero__title,
+.drinks__title,
+.seasonal__title {
+  font-size: 66px;
+  font-weight: 300;
+}
+
+.hero__title {
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: var(--space-l);
+}
+
+.hero__text {
+  font-size: 18px;
+  line-height: 1.55;
+  margin-bottom: var(--space-m);
+}
+
+.hero__buttons {
+  display: flex;
+  gap: 40px;
+}
+
+
+/* ---------- Про нас ---------- */
+.about {
+  display: flex;
+}
+
+.about__photo {
+  flex: 0 1 302px;
+}
+
+.about__center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px var(--space-s) 96px;
+  text-align: center;
+}
+
+.about__title {
+  max-width: 680px;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1.17;
+  margin-bottom: var(--space-l);
+}
+
+.about__text {
+  max-width: 540px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 72px;
+}
+
+.features {
+  display: flex;
+  gap: var(--space-l);
+  margin-top: auto;
+}
+
+.feature {
+  flex: 0 0 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 150px;
+  padding: var(--space-s);
+  border-radius: var(--radius-m);
+  background: var(--olive);
+  color: var(--white);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+
+/* ---------- ЛР4: секція з фоновим відео ---------- */
+.drinks {
+  position: relative;           /* опора для відео та ::before */
+  overflow: hidden;             /* обрізає відео по краях секції */
+  color: var(--white);
+  background: #5A4A3E url(../img/coffee-poster.jpg) center / cover no-repeat;
+}
+
+.drinks__video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* як background-size: cover, але для <video> */
+}
+
+.drinks::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(20, 14, 10, .4);
+}
+
+.drinks__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 80px;
+  padding-top: 56px;
+  padding-bottom: 40px;
+}
+
+.drinks__side {
+  flex: 0 0 440px;
+  padding-bottom: 120px;
+}
+
+.drinks__title {
+  line-height: 1.05;
+  margin-bottom: var(--space-s);
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  min-height: 62px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+}
+
+/* ЛР7: при наведенні стрілка зсувається вправо (transform не штовхає сусідів) */
+.category__arrow {
+  transition: transform var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.category:hover .category__arrow {
+  transform: translateX(var(--space-xs));
+}
+
+.categories li:last-child .category {
+  border-bottom: 1px solid var(--line);
+}
+
+.category__num {
+  font-size: 18px;
+  opacity: .85;
+}
+
+.category__arrow {
+  margin-left: auto;
+}
+
+.price {
+  flex: 0 0 575px;
+  font-size: 20px;
+}
+
+.price__head {
+  display: flex;
+  align-items: flex-end;
+  min-height: 50px;
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--line);
+}
+
+.price__group {
+  flex: 1;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.price__size,
+.price__cell {
+  flex: 0 0 80px;
+}
+
+.price__size {
+  font-size: 20px;
+}
+
+.price__row {
+  display: flex;
+  align-items: center;
+  min-height: 82px;
+  border-bottom: 1px solid var(--line);
+}
+
+.price__name {
+  flex: 1;
+  padding-left: 136px;
+}
+
+
+/* ---------- Сезонні напої ---------- */
+.seasonal {
+  padding: 56px 0 40px;
+  color: var(--white);
+  background: var(--brown);
+}
+
+.seasonal__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-m);
+}
+
+.slider-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.slider-nav__count {
+  font-size: 15px;
+  margin-right: var(--space-xs);
+}
+
+.seasonal__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.drink {
+  aspect-ratio: 1;
+  background: var(--brown-dark);
+}
+
+.drink__img {
+  width: 88%;
+  transition: transform .3s ease-out;   /* перехід у звичайному стані, не в :hover */
+}
+
+/* ЛР7: кілька перетворень — в ОДНОМУ значенні transform */
+.drink:hover .drink__img {
+  transform: scale(1.05) rotate(-4deg);   /* склянка трохи «виходить» з кола */
+}
+
+.drink--side {
+  flex: 0 1 370px;
+  margin-top: var(--space-xl);
+}
+
+.drink-main {
+  flex: 0 1 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.drink-main .drink {
+  width: 100%;
+}
+.drink-main .drink__img { width: 92%; }
+
+.drink-main__caption {
+  margin-top: var(--space-xs);
+  font-size: 34px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-m);
+}
+
+.dots__item {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .4);
+}
+
+.dots__item--active {
+  width: 32px;
+  background: var(--white);
+}
+
+
+/* ---------- Походження зерен ---------- */
+.origin {
+  padding-top: var(--space-s);
+}
+
+.origin__map {
+  width: 100%;
+}
+
+
+/* =========================================================
+   ЛР5: таблиця «Порівняння зерна»
+   ========================================================= */
+.compare {
+  padding: var(--space-xl) 0 var(--space-l);
+}
+
+/* обгортка: таблиця прокручується всередині, сторінка — ні */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+}
+
+.table-wrap:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 4px;
+}
+
+.table {
+  width: 100%;
+  min-width: 960px;             /* вужче не стискається — з'являється прокрутка */
+  border-collapse: collapse;    /* одна лінія між клітинками замість двох */
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.table caption {
+  padding: var(--space-s) var(--space-m);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-s) var(--space-m);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.table thead th {
+  background: var(--olive);
+  color: var(--white);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--olive-light);       /* смуги для зручного читання рядків */
+}
+
+.table tbody tr {
+  transition: background-color var(--transition);
+}
+
+.table tbody tr:hover {
+  background: rgba(104, 112, 90, .16);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table__price {
+  font-weight: 600;
+}
+
+.table__nowrap,
+.table__price {
+  white-space: nowrap;           /* «1900–2200» і «395 грн» не розриваються */
+}
+
+.table-hint {
+  display: none;                /* показуємо лише на вузьких екранах */
+  margin-top: var(--space-xs);
+  font-size: 14px;
+  opacity: .7;
+}
+
+
+/* ---------- Магазин ---------- */
+.shop {
+  padding: var(--space-l) 0 152px;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.product {
+  flex: 1 1 300px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: 295px;
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  color: var(--white);
+  background:
+    linear-gradient(rgba(10, 14, 8, .35), rgba(10, 14, 8, .35)),
+    url(../img/beans-bg.jpg) center / cover,
+    #2F3427;
+}
+
+.product__img {
+  flex: 0 0 150px;
+}
+
+.product__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.product__notes,
+.product__price {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.product__notes {
+  margin-bottom: var(--space-s);
+}
+
+.product__price {
+  margin-bottom: var(--space-s);
+}
+
+.product__btn {
+  min-height: 48px;
+  text-transform: none;
+  font-size: 18px;
+}
+
+
+/* =========================================================
+   ЛР6: компонент «картка» і блок із тарифами
+   ========================================================= */
+.pricing {
+  padding: 0 0 152px;
+}
+
+.section-text {
+  max-width: 560px;
+  margin: 0 auto var(--space-xl);
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* картка: іконка, заголовок, текст, ціна, кнопка */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);           /* легке «підняття» */
+}
+
+.card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-s);
+  background: var(--olive);
+}
+
+.card__title {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.card__text {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* три тарифи в ряд, однакової висоти */
+.plans {
+  display: flex;
+  align-items: stretch;                  /* усі картки — висотою найвищої */
+  gap: var(--space-m);
+}
+
+.plan {
+  position: relative;                    /* опора для значка «Популярний» */
+  flex: 1 1 0;                           /* рівна ширина */
+}
+
+.plan:hover {
+  background: var(--olive-light);        /* зміна фону при наведенні */
+}
+
+.plan__price {
+  font-size: 18px;
+}
+
+.plan__amount {
+  font-size: 40px;
+  font-weight: 600;
+}
+
+.plan__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: 16px;
+}
+
+.plan__features li {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.plan__features li::before {
+  content: "✓";
+  color: var(--olive);
+  font-weight: 700;
+}
+
+.plan__btn {
+  margin-top: auto;                      /* кнопка притиснута до низу картки */
+  min-height: 48px;
+}
+
+/* виділений тариф */
+.plan--featured {
+  border: 2px solid var(--olive);
+}
+
+.plan__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);      /* центр значка — на верхній рамці */
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-pill);
+  background: var(--olive);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   ЛР5: форма заявки
+   ========================================================= */
+.request {
+  padding: 96px 0;
+  color: var(--white);
+  background: var(--brown);
+}
+
+.request__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+.request__intro {
+  flex: 0 1 400px;
+}
+
+.request__title {
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: var(--space-m);
+}
+
+.request__text {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: var(--space-m);
+}
+
+.request__note {
+  font-size: 16px;
+  opacity: .8;
+}
+
+.form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--white);
+  color: var(--brown);
+  box-shadow: var(--shadow);
+}
+
+/* пастка для ботів — прихована від людей */
+.form__trap {
+  display: none;
+}
+
+/* скидаємо стандартну рамку fieldset */
+.form__group,
+.form__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form__legend {
+  padding: 0;
+  margin-bottom: var(--space-s);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* два поля в ряд, на вузькому екрані — одне під одним */
+.form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.form__row .field {
+  flex: 1 1 240px;               /* поруч, поки кожне ≥ 240px, інакше — перенос */
+}
+
+.form__row .field--wide {
+  flex-basis: 100%;              /* список зерна — на весь рядок, назви довгі */
+}
+
+/* додаткові поля залежно від теми заявки:
+   бронювання — дата й гості, підписка — тариф, купівля зерна — сорт, кількість, помел.
+   За замовчуванням сховані, з'являються, коли в списку «Тема»
+   вибрано відповідний пункт (option:checked) */
+.form__row--booking,
+.form__extra {
+  display: none;
+}
+
+.form:has(.topic-booking:checked) .form__row--booking,
+.form:has(.topic-subscription:checked) .form__extra--subscription,
+.form:has(.topic-beans:checked) .form__extra--beans {
+  display: flex;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;                  /* довгі пункти списку не розпирають поле */
+}
+
+.field__label {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-s);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--white);
+  color: inherit;
+  font: inherit;                         /* поля беруть шрифт сторінки, а не системний */
+  font-size: 16px;
+  transition: border-color var(--transition);
+}
+
+.field__input--area {
+  padding: var(--space-s);
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field__input:hover {
+  border-color: var(--brown);
+}
+
+.field__input:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 2px;
+  border-color: var(--olive);
+}
+
+/* помилка — лише після того, як користувач щось ввів або натиснув «Надіслати» */
+.field__input:user-invalid {
+  border-color: var(--error);
+  background: rgba(179, 38, 30, .04);
+}
+
+.field__hint {
+  font-size: 14px;
+  opacity: .7;
+}
+
+.field__error {
+  display: none;
+  font-size: 14px;
+  color: var(--error);
+}
+
+.field__input:user-invalid ~ .field__error {
+  display: block;
+}
+
+.field__input:user-invalid ~ .field__hint {
+  display: none;
+}
+
+/* радіокнопки й прапорець */
+.form__choices {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--space-m);
+  row-gap: 0;
+}
+
+.form__choices legend {
+  width: 100%;
+  margin-bottom: var(--space-xs);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--olive);            /* колір позначки в радіо й прапорці */
+  cursor: pointer;
+}
+
+.choice input:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 2px;
+}
+
+.choice input:user-invalid {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
+
+.form__submit {
+  align-self: flex-start;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+
+/* ---------- Підвал ---------- */
+.footer {
+  padding: var(--space-s) 0 40px;
+  color: var(--white);
+  background: var(--olive);
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.footer__col--map {
+  flex: 0 0 640px;
+  padding-top: 40px;
+  gap: var(--space-m);
+}
+
+.logo--light .logo__img {
+  width: 260px;
+  filter: brightness(0) invert(1);
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.contact__icon {
+  flex: 0 0 78px;
+  height: 78px;
+  background: var(--white);
+  color: var(--brown);
+}
+
+.contact__title {
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: var(--space-xs);
+}
+
+.contact__text {
+  font-size: 18px;
+}
+
+a.contact__text:hover {
+  text-decoration: underline;
+}
+
+.hours {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.hours dt { width: 90px; }
+.hours dd { width: calc(100% - 90px); }
+
+.footer__map {
+  width: 100%;
+  border-radius: var(--radius-m);
+}
+
+
+/* ---------- Бургер (ЛР3) ---------- */
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.burger {
+  display: none;
+}
+
+
+/* =========================================================
+   Медіа-запити (ЛР3 + нові блоки ЛР5–6)
+   ========================================================= */
+@media (max-width: 1439px) {
+  .products {
+    gap: var(--space-m);
+  }
+
+  .product {
+    padding: var(--space-s);
+  }
+
+  .product__img {
+    flex: 0 0 110px;
+  }
+
+  .product__notes,
+  .product__price {
+    font-size: 18px;
+  }
+
+  .product__btn {
+    font-size: 16px;
+  }
+}
+
+
+@media (max-width: 1200px) {
+  .container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .header__right {
+    gap: var(--space-l);
+  }
+
+  .hero__content {
+    padding-left: 0;
+  }
+
+  .about__title {
+    font-size: 52px;
+  }
+
+  .about__text {
+    font-size: 18px;
+  }
+
+  .about {
+    align-items: stretch;
+  }
+
+  .about__photo {
+    object-fit: cover;
+  }
+
+  .about__center {
+    min-width: 0;
+  }
+
+  .features {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 340px;
+    gap: var(--space-m);
+  }
+
+  .feature {
+    flex: 0 0 150px;
+    font-size: 16px;
+  }
+
+  .drinks__inner {
+    gap: 40px;
+  }
+
+  .drinks__side {
+    flex: 0 0 380px;
+  }
+
+  .price {
+    flex: 1 1 auto;
+  }
+
+  .price__name {
+    padding-left: 40px;
+  }
+
+  .drink--side {
+    flex: 0 1 280px;
+  }
+
+  .drink-main {
+    flex: 0 1 360px;
+  }
+
+  .card {
+    padding: var(--space-m);
+  }
+
+  .request__inner {
+    gap: 40px;
+  }
+
+  .request__intro {
+    flex-basis: 320px;
+  }
+
+  .footer__col--map {
+    flex: 0 1 480px;             /* може стиснутись — без прокрутки на 901–920px */
+    min-width: 0;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    order: 2;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  .burger__line,
+  .burger__line::before,
+  .burger__line::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--brown);
+  }
+
+  .burger__line {
+    position: relative;
+  }
+
+  .burger__line::before,
+  .burger__line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .burger__line::before {
+    top: -7px;
+  }
+
+  .burger__line::after {
+    top: 7px;
+  }
+
+  .nav-toggle:checked ~ .burger .burger__line {
+    background: transparent;
+  }
+
+  .nav-toggle:checked ~ .burger .burger__line::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .nav-toggle:checked ~ .burger .burger__line::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  .nav-toggle:focus-visible ~ .burger {
+    outline: 2px solid var(--olive);
+    outline-offset: 2px;
+  }
+
+  .header__right {
+    gap: var(--space-xs);
+  }
+
+  .header__actions {
+    order: 1;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--space-xs) 40px var(--space-m);
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-xs)));   /* трохи вище свого місця */
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  }
+
+  .nav-toggle:checked ~ .nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .menu__link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 18px;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 112px 0;
+    background-position: 20% center;   /* фокус фото (чашка) зліва — не даємо йому зникнути */
+  }
+
+  .hero::before {
+    background: rgba(20, 14, 10, .55);
+  }
+
+  .hero__title {
+    font-size: 52px;
+  }
+
+  .about {
+    flex-wrap: wrap;
+  }
+
+  .about__photo {
+    flex: 0 0 50%;
+    height: 260px;
+    object-fit: cover;
+  }
+
+  .about__center {
+    flex: 1 1 100%;
+    order: 1;
+    padding: 40px 40px 56px;
+  }
+
+  .about__title {
+    font-size: 40px;
+  }
+
+  .about__text {
+    font-size: 18px;
+    margin-bottom: 40px;
+  }
+
+  .drinks__inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 48px;
+  }
+
+  .drinks__side {
+    flex: none;
+    padding-bottom: 0;
+  }
+
+  .drinks__title,
+  .seasonal__title {
+    font-size: 48px;
+  }
+
+  .seasonal__row {
+    align-items: center;
+  }
+
+  .drink--side {
+    flex: 0 1 180px;
+    margin-top: 0;
+  }
+
+  .drink-main {
+    flex: 0 1 260px;
+  }
+
+  .drink-main__caption {
+    font-size: 26px;
+  }
+
+  .origin__title,
+  .section-title,
+  .request__title {
+    font-size: 40px;
+  }
+
+  .compare {
+    padding-top: 48px;
+  }
+
+  .table-hint {
+    display: block;
+  }
+
+  .products {
+    gap: var(--space-m);
+  }
+
+  .product {
+    flex: 1 1 300px;
+  }
+
+  .product__img {
+    flex: 0 0 120px;
+  }
+
+  .shop {
+    padding-bottom: 80px;
+  }
+
+  /* тарифи — стовпчиком, популярний іде першим */
+  .pricing {
+    padding-bottom: 80px;
+  }
+
+  .section-text {
+    margin-bottom: 48px;
+  }
+
+  .plans {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .plan {
+    flex: none;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .plan--featured {
+    order: -1;
+  }
+
+  .request {
+    padding: var(--space-xl) 0;
+  }
+
+  .request__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-l);
+  }
+
+  .request__intro {
+    flex: none;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .footer__col--map {
+    flex: none;
+    padding-top: 0;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .container {
+    padding-left: var(--space-s);
+    padding-right: var(--space-s);
+  }
+
+  .nav {
+    padding: var(--space-xs) var(--space-s) var(--space-m);
+  }
+
+  .logo__img {
+    width: 160px;
+  }
+
+  .header__divider {
+    display: none;
+  }
+
+  .hero {
+    padding: var(--space-xl) 0;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: var(--space-s);
+  }
+
+  .hero__title {
+    font-size: 30px;
+    margin-bottom: var(--space-m);
+  }
+
+  .hero__text {
+    font-size: 16px;
+  }
+
+  .hero__buttons {
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .btn {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .about__photo {
+    height: 180px;
+  }
+
+  .about__center {
+    padding: var(--space-l) var(--space-s) 48px;
+  }
+
+  .about__title {
+    font-size: 26px;
+    margin-bottom: var(--space-s);
+  }
+
+  .about__text {
+    font-size: 16px;
+    margin-bottom: var(--space-l);
+  }
+
+  .features {
+    gap: var(--space-xs);
+  }
+
+  .feature {
+    flex: 1 1 40%;
+    min-height: 120px;
+  }
+
+  .drinks__title,
+  .seasonal__title {
+    font-size: 26px;
+  }
+
+  .category {
+    gap: var(--space-s);
+    font-size: 18px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+
+  .price__group {
+    font-size: 20px;
+  }
+
+  .price__size {
+    font-size: 16px;
+  }
+
+  .price__size,
+  .price__cell {
+    flex: 0 0 44px;
+  }
+
+  .price__row {
+    min-height: 52px;
+  }
+
+  .price__name {
+    padding-left: 0;
+  }
+
+  .seasonal__top {
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .drink--side {
+    flex: 0 1 52px;
+  }
+
+  .drink-main {
+    flex: 0 1 170px;
+  }
+
+  .drink-main__caption {
+    font-size: 19px;
+  }
+
+  .origin__title,
+  .section-title,
+  .request__title {
+    font-size: 26px;
+  }
+
+  .compare {
+    padding: 40px 0 var(--space-m);
+  }
+
+  .table caption {
+    padding: var(--space-s);
+    font-size: 16px;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-xs) var(--space-s);
+  }
+
+  .products {
+    gap: var(--space-xs);
+  }
+
+  .product {
+    flex: 1 1 40%;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding: var(--space-s);
+    gap: var(--space-xs);
+  }
+
+  .product__img {
+    flex: none;
+    width: 110px;
+    align-self: center;
+  }
+
+  .product__notes,
+  .product__price {
+    font-size: 16px;
+  }
+
+  .product__notes {
+    margin-bottom: var(--space-xs);
+  }
+
+  .product__price {
+    margin-top: auto;            /* ціна й кнопка притиснуті до низу картки */
+  }
+
+  .product__btn {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .shop {
+    padding-bottom: 56px;
+  }
+
+  .pricing {
+    padding-bottom: 56px;
+  }
+
+  .section-text {
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+
+  .card {
+    padding: var(--space-m) var(--space-s);
+  }
+
+  .card__title {
+    font-size: 24px;
+  }
+
+  .plan__amount {
+    font-size: 32px;
+  }
+
+  .request {
+    padding: 48px 0;
+  }
+
+  .request__text {
+    font-size: 16px;
+  }
+
+  .form {
+    padding: var(--space-m) var(--space-s);
+    gap: var(--space-m);
+  }
+
+  .form__legend {
+    font-size: 20px;
+  }
+
+  .form__submit {
+    align-self: stretch;
+  }
+
+  .contacts {
+    gap: var(--space-m);
+  }
+
+  .contact__icon {
+    flex: 0 0 48px;
+    height: 48px;
+  }
+
+  .contact__icon img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact__title {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+
+  .contact__text,
+  .hours {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .hours dt {
+    width: 72px;
+  }
+
+  .hours dd {
+    width: calc(100% - 72px);
+  }
+
+  .logo--light .logo__img {
+    width: 200px;
+  }
+}
+
+
+/* =========================================================
+   ЛР7: власна анімація @keyframes —
+   надпис, заголовок, текст і кнопки першого екрана з'являються по черзі
+   ========================================================= */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-m));   /* на 24px нижче */
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero__eyebrow,
+.hero__title,
+.hero__text,
+.hero__buttons {
+  animation: fade-up .5s ease-out both;     /* both: невидимі до старту, лишаються після */
+}
+
+.hero__title   { animation-delay: .1s; }
+.hero__text    { animation-delay: .2s; }
+.hero__buttons { animation-delay: .3s; }
+
+
+/* ЛР4, ЛР6, ЛР7: користувач просить менше руху —
+   ховаємо відео (лишається постер) і вимикаємо переходи та зсуви */
+@media (prefers-reduced-motion: reduce) {
+  .drinks__video {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;          /* ЛР7: перший екран видно одразу */
+  }
+
+  .card:hover,
+  .btn:active,
+  .round-btn:active,
+  .drink:hover .drink__img,
+  .category:hover .category__arrow {
+    transform: none;
+  }
+}
