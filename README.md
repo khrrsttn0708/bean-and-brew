@@ -20,7 +20,6 @@
 
 - HTML5 (семантична розмітка)
 - CSS3: Flexbox, медіа-запити, змінні, transition, transform, @keyframes
-- Без JavaScript і фреймворків
 - Git, GitHub Pages
 
 ## Структура
